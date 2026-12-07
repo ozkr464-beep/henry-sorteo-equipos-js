@@ -1,0 +1,166 @@
+
+/* ESTILOS GENERALES */
+
+:root {
+    --fondo: #080f20;
+    --tarjeta: #151f37;
+    --borde: #34435f;
+    --texto: #f1f5ff;
+    --secundario: #a6b4ce;
+    --azul: #38bdf8;
+    --violeta: #8b5cf6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background:
+        radial-gradient(circle at top, #233b66, transparent 65%),
+        var(--fondo);
+}
+
+body {
+    max-width: 850px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 48px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+}
+
+/* ENCABEZADO */
+
+h1 {
+    margin: 0 0 18px;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+body > p {
+    margin: 0 0 28px;
+    color: var(--secundario);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* BOTÓN */
+
+#boton-sortear {
+    width: 100%;
+    padding: 17px 24px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--azul), var(--violeta));
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.18);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#boton-sortear:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(139, 92, 246, 0.35);
+}
+
+#boton-sortear:active {
+    transform: scale(0.98);
+}
+
+#boton-sortear:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+/* SECCIÓN DE RESULTADOS */
+
+#resultado {
+    margin-top: 32px;
+    padding: 26px;
+    border: 1px solid var(--borde);
+    border-radius: 22px;
+    background: rgba(21, 31, 55, 0.85);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.25);
+}
+
+#resultado h2 {
+    margin: 0 0 22px;
+    font-size: 1.5rem;
+    color: var(--texto);
+}
+
+#lista-equipos {
+    color: var(--secundario);
+}
+
+/* TARJETAS DE EQUIPOS */
+
+#lista-equipos h3 {
+    margin: 20px 0 0;
+    padding: 18px 20px;
+    border: 1px solid var(--borde);
+    border-bottom: none;
+    border-radius: 14px 14px 0 0;
+    background: #202d49;
+    color: var(--azul);
+    font-size: 1.1rem;
+}
+
+#lista-equipos ol {
+    margin: 0 0 18px;
+    padding: 12px 20px 18px 48px;
+    border: 1px solid var(--borde);
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    background: var(--tarjeta);
+}
+
+#lista-equipos li {
+    padding: 10px 4px;
+    color: var(--texto);
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(166, 180, 206, 0.12);
+}
+
+#lista-equipos li:last-child {
+    border-bottom: none;
+}
+
+#lista-equipos li::marker {
+    color: var(--azul);
+    font-weight: bold;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 600px) {
+    body {
+        padding: 30px 16px;
+    }
+
+    #resultado {
+        padding: 18px;
+    }
+
+    #resultado h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    #boton-sortear {
+        transition: none;
+    }
+
+    #boton-sortear:hover,
+    #boton-sortear:active {
+        transform: none;
+    }
+}
